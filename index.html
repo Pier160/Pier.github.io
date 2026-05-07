@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediScholar – Gestión Académica</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f9f4ef;
+      --warm-white: #fdfaf7;
+      --blush: #f2e0d8;
+      --rose: #c9758a;
+      --rose-deep: #a05470;
+      --rose-light: #e8b4c0;
+      --teal: #3d7a74;
+      --teal-light: #5fa8a0;
+      --teal-pale: #d4eae8;
+      --gold: #c49a5e;
+      --gold-light: #e8cfa0;
+      --text-dark: #1e2a28;
+      --text-mid: #4a6260;
+      --text-light: #8eaaa6;
+      --border: rgba(61, 122, 116, 0.15);
+      --shadow-soft: 0 4px 24px rgba(30, 42, 40, 0.08);
+      --shadow-card: 0 8px 32px rgba(30, 42, 40, 0.12);
+      --shadow-float: 0 16px 48px rgba(30, 42, 40, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background decorative elements */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -200px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(201,117,138,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -150px;
+      left: -150px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(61,122,116,0.07) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── HEADER ─── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(249,244,239,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 24px;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal), var(--rose-deep));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(61,122,116,0.3);
+    }
+    .logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-dark);
+      letter-spacing: 0.5px;
+    }
+    .logo-text span {
+      color: var(--teal);
+    }
+    .logo-sub {
+      font-size: 11px;
+      color: var(--text-light);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    /* Streak badge */
+    .streak-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 20px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, rgba(201,117,138,0.1), rgba(201,117,138,0.05));
+      border: 1.5px solid rgba(201,117,138,0.25);
+      transition: all 0.3s ease;
+    }
+    .streak-badge:hover {
+      border-color: rgba(201,117,138,0.45);
+      box-shadow: 0 4px 16px rgba(201,117,138,0.15);
+    }
+    .streak-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(201,117,138,0.2), rgba(201,117,138,0.1));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .streak-info .label {
+      font-size: 10px;
+      color: var(--rose-deep);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    .streak-info .count {
+      font-family: 'Space Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--rose);
+      line-height: 1;
+    }
+
+    /* ─── MAIN LAYOUT ─── */
+    .main-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 40px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── PAGE INTRO ─── */
+    .page-intro {
+      margin-bottom: 48px;
+    }
+    .page-intro h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+    .page-intro h1 em {
+      font-style: italic;
+      color: var(--teal);
+    }
+    .page-intro p {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--text-mid);
+      font-weight: 400;
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    /* ─── ADD COURSE BAR ─── */
+    .add-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 40px;
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 8px 8px 8px 20px;
+      box-shadow: var(--shadow-soft);
+      align-items: center;
+    }
+    .add-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+    .add-bar input::placeholder { color: var(--text-light); }
+    .btn-add-course {
+      padding: 12px 24px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--teal), #2d5e59);
+      color: white;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .btn-add-course:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(61,122,116,0.35);
+    }
+    .btn-add-course:active { transform: translateY(0); }
+
+    /* ─── STATS ROW ─── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .stat-card {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .stat-icon.teal { background: var(--teal-pale); }
+    .stat-icon.rose { background: rgba(201,117,138,0.12); }
+    .stat-icon.gold { background: rgba(196,154,94,0.12); }
+    .stat-val {
+      font-family: 'Space Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 3px;
+    }
+
+    /* ─── COURSE CARDS ─── */
+    #courses-container { display: flex; flex-direction: column; gap: 24px; }
+
+    .course-card {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      animation: cardSlideIn 0.45s cubic-bezier(0.34,1.56,0.64,1) both;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    .course-card:hover {
+      box-shadow: var(--shadow-float);
+      transform: translateY(-2px);
+    }
+    @keyframes cardSlideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .course-header {
+      padding: 24px 28px 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid rgba(61,122,116,0.08);
+    }
+    .course-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--teal-pale), rgba(61,122,116,0.1));
+      border: 1.5px solid rgba(61,122,116,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .course-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+    .course-meta {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .meta-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 50px;
+      background: var(--teal-pale);
+      color: var(--teal);
+      font-family: 'Space Mono', monospace;
+    }
+    .meta-pill.rose { background: rgba(201,117,138,0.1); color: var(--rose-deep); }
+    .meta-pill.gold { background: rgba(196,154,94,0.1); color: var(--gold); }
+
+    .progress-wrap {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .progress-bar-bg {
+      flex: 1;
+      height: 5px;
+      border-radius: 10px;
+      background: rgba(61,122,116,0.1);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--teal-light), var(--teal));
+      transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+    }
+    .progress-text {
+      font-size: 11px;
+      font-weight: 700;
+      font-family: 'Space Mono', monospace;
+      color: var(--teal);
+      white-space: nowrap;
+    }
+
+    .btn-delete-course {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: rgba(201,117,138,0.4);
+      padding: 6px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .btn-delete-course:hover {
+      color: var(--rose);
+      background: rgba(201,117,138,0.08);
+    }
+
+    /* ─── TASKS ─── */
+    .tasks-area {
+      padding: 20px 28px;
+    }
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--warm-white);
+      border: 1.5px solid rgba(61,122,116,0.08);
+      margin-bottom: 10px;
+      transition: all 0.25s ease;
+      animation: taskSlideIn 0.35s ease both;
+    }
+    @keyframes taskSlideIn {
+      from { opacity: 0; transform: translateX(-8px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .task-item:hover { border-color: rgba(61,122,116,0.2); box-shadow: 0 4px 12px rgba(61,122,116,0.08); }
+    .task-item.completed { opacity: 0.55; }
+    .task-item.completed .task-name { text-decoration: line-through; color: var(--text-light); }
+    .task-item.due-today { border-left: 3px solid #f97316; background: rgba(249,115,22,0.04); }
+    .task-item.overdue { border-left: 3px solid #ef4444; background: rgba(239,68,68,0.04); }
+
+    .task-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(61,122,116,0.3);
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+    .task-check.done {
+      background: linear-gradient(135deg, var(--teal-light), var(--teal));
+      border-color: var(--teal);
+    }
+    .task-check svg { display: none; }
+    .task-check.done svg { display: block; }
+
+    .task-content { flex: 1; min-width: 0; }
+    .task-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .task-attachment {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--teal);
+      text-decoration: none;
+    }
+    .task-attachment:hover { text-decoration: underline; }
+
+    .task-date {
+      font-size: 11px;
+      font-weight: 600;
+      font-family: 'Space Mono', monospace;
+      white-space: nowrap;
+    }
+    .task-date.normal { color: var(--text-light); }
+    .task-date.due-today { color: #f97316; }
+    .task-date.overdue { color: #ef4444; }
+
+    .btn-delete-task {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: rgba(201,117,138,0.35);
+      padding: 4px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+      display: flex;
+    }
+    .btn-delete-task:hover { color: var(--rose); background: rgba(201,117,138,0.08); }
+
+    .course-footer {
+      padding: 16px 28px 24px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-new-task {
+      padding: 10px 20px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal), #2d5e59);
+      color: white;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .btn-new-task:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(61,122,116,0.3); }
+
+    /* ─── EMPTY STATE ─── */
+    #empty-state {
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .empty-illustration {
+      font-size: 64px;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 8px 16px rgba(61,122,116,0.15));
+    }
+    #empty-state h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+    #empty-state p {
+      font-size: 14px;
+      color: var(--text-light);
+      max-width: 320px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ─── MODALS ─── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,25,22,0.5);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: overlayIn 0.25s ease;
+    }
+    @keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal-overlay.hidden { display: none; }
+
+    .modal-box {
+      background: var(--warm-white);
+      border-radius: 28px;
+      padding: 40px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 32px 80px rgba(15,25,22,0.25);
+      border: 1.5px solid rgba(61,122,116,0.1);
+      animation: modalUp 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    @keyframes modalUp {
+      from { opacity: 0; transform: translateY(30px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      margin-bottom: 28px;
+    }
+    .modal-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .modal-header p {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    .form-group { margin-bottom: 18px; }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-mid);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .form-input, .form-select {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(61,122,116,0.2);
+      background: white;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      color: var(--text-dark);
+      font-weight: 500;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .form-input:focus, .form-select:focus {
+      border-color: var(--teal-light);
+      box-shadow: 0 0 0 3px rgba(95,168,160,0.12);
+    }
+
+    /* File upload area */
+    .file-upload-area {
+      border: 2px dashed rgba(61,122,116,0.25);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      background: rgba(61,122,116,0.02);
+      position: relative;
+    }
+    .file-upload-area:hover, .file-upload-area.drag-over {
+      border-color: var(--teal-light);
+      background: rgba(61,122,116,0.05);
+    }
+    .file-upload-area input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .file-upload-icon { font-size: 28px; margin-bottom: 8px; }
+    .file-upload-text { font-size: 13px; font-weight: 600; color: var(--teal); }
+    .file-upload-sub { font-size: 11px; color: var(--text-light); margin-top: 3px; }
+    .file-preview {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--teal-pale);
+      margin-top: 10px;
+    }
+    .file-preview-name { font-size: 12px; font-weight: 600; color: var(--teal); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .file-preview-remove { font-size: 18px; cursor: pointer; color: var(--rose); background: none; border: none; }
+
+    .attachment-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0 12px;
+    }
+    .attachment-divider::before, .attachment-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(61,122,116,0.1);
+    }
+    .attachment-divider span { font-size: 11px; color: var(--text-light); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
+
+    .attachment-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-mid);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(61,122,116,0.1);
+    }
+    .btn-cancel {
+      flex: 1;
+      padding: 13px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(61,122,116,0.2);
+      background: transparent;
+      color: var(--text-mid);
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-cancel:hover { background: rgba(61,122,116,0.05); }
+    .btn-submit {
+      flex: 1;
+      padding: 13px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--teal), #2d5e59);
+      color: white;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+      letter-spacing: 0.3px;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(61,122,116,0.35); }
+
+    /* ─── LOADING ─── */
+    #loading-state {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: white;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-card);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-mid);
+      z-index: 300;
+      animation: slideInRight 0.3s ease;
+    }
+    @keyframes slideInRight { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:translateX(0); } }
+    #loading-state.hidden { display: none; }
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(61,122,116,0.15);
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ─── LIMIT WARNING ─── */
+    #limit-warning {
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: rgba(239,68,68,0.08);
+      border: 1.5px solid rgba(239,68,68,0.2);
+      color: #dc2626;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    #limit-warning.hidden { display: none; }
+
+    /* SVG icons inline */
+    .icon { display: inline-block; vertical-align: middle; }
+
+    @media (max-width: 768px) {
+      .site-header { padding: 0 20px; }
+      .main-wrap { padding: 32px 20px 60px; }
+      .page-intro h1 { font-size: 36px; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .stats-row .stat-card:last-child { grid-column: span 2; }
+      .header-inner { height: 60px; }
+      .logo-text { font-size: 20px; }
+      .modal-box { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-area">
+      <div class="logo-icon">⚕️</div>
+      <div>
+        <div class="logo-text">Medi<span>Scholar</span></div>
+        <div class="logo-sub">Gestión Académica</div>
+      </div>
+    </div>
+    <div class="streak-badge">
+      <div class="streak-icon">🔥</div>
+      <div class="streak-info">
+        <div class="label">Racha Académica</div>
+        <div class="count" id="streak-count">0</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main-wrap">
+
+  <div class="page-intro">
+    <h1>Tu agenda <em>médica</em>,<br>siempre al día.</h1>
+    <p>Organiza tus cursos, tareas y materiales de estudio con la precisión que merece tu carrera.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row" id="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon teal">📚</div>
+      <div>
+        <div class="stat-val" id="stat-courses">0</div>
+        <div class="stat-label">Cursos activos</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon rose">📋</div>
+      <div>
+        <div class="stat-val" id="stat-tasks">0</div>
+        <div class="stat-label">Tareas totales</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon gold">✅</div>
+      <div>
+        <div class="stat-val" id="stat-done">0</div>
+        <div class="stat-label">Completadas</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD BAR -->
+  <div class="add-bar">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8eaaa6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input id="course-input" type="text" placeholder="Nombre del nuevo curso (Ej. Anatomía Humana, Fisiología...)">
+    <button class="btn-add-course" id="add-course-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+      Agregar curso
+    </button>
+  </div>
+
+  <!-- LIMIT WARNING -->
+  <div id="limit-warning" class="hidden">⚠️ Límite de 999 registros alcanzado. Elimina algunos para continuar.</div>
+
+  <!-- COURSES -->
+  <div id="courses-container"></div>
+
+  <!-- EMPTY STATE -->
+  <div id="empty-state">
+    <div class="empty-illustration">🩺</div>
+    <h3>Sin cursos aún</h3>
+    <p>Agrega tu primer curso para comenzar a organizar tu vida académica con elegancia.</p>
+  </div>
+
+</main>
+
+<!-- LOADING TOAST -->
+<div id="loading-state" class="hidden">
+  <div class="spinner"></div>
+  Guardando...
+</div>
+
+<!-- ─── MODAL CURSO ─── -->
+<div id="course-modal-overlay" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>Nuevo Curso</h2>
+      <p>Completa los datos del curso a agregar</p>
+    </div>
+    <form id="course-form">
+      <div class="form-group">
+        <label class="form-label">Nombre del Curso</label>
+        <input type="text" id="form-course-name" class="form-input" placeholder="Ej. Anatomía Humana I" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Ciclo Académico</label>
+        <select id="form-cycle" class="form-select" required>
+          <option value="">Selecciona un ciclo</option>
+          <option value="I">I Ciclo</option>
+          <option value="II">II Ciclo</option>
+          <option value="III">III Ciclo</option>
+          <option value="IV">IV Ciclo</option>
+          <option value="V">V Ciclo</option>
+          <option value="VI">VI Ciclo</option>
+          <option value="VII">VII Ciclo</option>
+          <option value="VIII">VIII Ciclo</option>
+          <option value="IX">IX Ciclo</option>
+          <option value="X">X Ciclo</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Duración (semanas)</label>
+        <input type="number" id="form-weeks" class="form-input" placeholder="Ej. 16" min="1" max="52" required>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="course-modal-cancel">Cancelar</button>
+        <button type="submit" class="btn-submit">Crear Curso</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ─── MODAL TAREA ─── -->
+<div id="task-modal-overlay" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>Nueva Tarea</h2>
+      <p id="task-modal-subtitle">Agrega los detalles de tu tarea</p>
+    </div>
+    <form id="task-form">
+      <div class="form-group">
+        <label class="form-label">Nombre de la Tarea</label>
+        <input type="text" id="form-task-name" class="form-input" placeholder="Ej. Leer capítulo 5 – Neurofisiología" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Fecha de Entrega (opcional)</label>
+        <input type="date" id="form-task-date" class="form-input">
+      </div>
+
+      <!-- ATTACHMENTS -->
+      <div style="margin-top: 8px;">
+        <div class="attachment-section-title">
+          📎 Adjuntar material (opcional)
+        </div>
+
+        <!-- IMAGE upload -->
+        <div class="form-group">
+          <label class="form-label">🖼️ Imagen</label>
+          <div class="file-upload-area" id="image-upload-area">
+            <input type="file" id="file-image" accept="image/*" onchange="handleFileSelect('image', this)">
+            <div class="file-upload-icon">🖼️</div>
+            <div class="file-upload-text">Haz clic o arrastra una imagen</div>
+            <div class="file-upload-sub">JPG, PNG, WEBP — máx. 5MB</div>
+          </div>
+          <div id="image-preview" class="file-preview hidden">
+            <span>🖼️</span>
+            <span class="file-preview-name" id="image-name"></span>
+            <button type="button" class="file-preview-remove" onclick="clearFile('image')">×</button>
+          </div>
+        </div>
+
+        <!-- PDF upload -->
+        <div class="form-group">
+          <label class="form-label">📄 PDF / Documento</label>
+          <div class="file-upload-area" id="pdf-upload-area">
+            <input type="file" id="file-pdf" accept=".pdf,.doc,.docx,.ppt,.pptx" onchange="handleFileSelect('pdf', this)">
+            <div class="file-upload-icon">📄</div>
+            <div class="file-upload-text">Haz clic o arrastra un PDF</div>
+            <div class="file-upload-sub">PDF, DOC, PPT — máx. 20MB</div>
+          </div>
+          <div id="pdf-preview" class="file-preview hidden">
+            <span>📄</span>
+            <span class="file-preview-name" id="pdf-name"></span>
+            <button type="button" class="file-preview-remove" onclick="clearFile('pdf')">×</button>
+          </div>
+        </div>
+
+        <div class="attachment-divider"><span>o pega un link</span></div>
+
+        <div class="form-group">
+          <label class="form-label">🔗 URL / Link</label>
+          <input type="url" id="form-attachment-link" class="form-input" placeholder="https://...">
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="task-modal-cancel">Cancelar</button>
+        <button type="submit" class="btn-submit">Crear Tarea</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // ─── STATE ───
+  let allData = [];
+  let currentRecordCount = 0;
+  let currentTaskCourseId = '';
+  let currentTaskCourseName = '';
+
+  // File store (base64)
+  const fileStore = { image: null, pdf: null };
+
+  // ─── SDK INIT (preserved from original) ───
+  const defaultConfig = {
+    app_title: 'MediScholar',
+    streak_label: 'Racha Académica',
+    background_color: '#f9f4ef',
+    primary_action: '#3d7a74',
+    secondary_action: '#c9758a'
+  };
+
+  if (window.elementSdk) {
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => {},
+      mapToCapabilities: (config) => ({ recolorables: [], borderables: [] }),
+      mapToEditPanelValues: (config) => new Map()
+    });
+  }
+
+  const dataHandler = {
+    onDataChanged(data) {
+      allData = data;
+      currentRecordCount = data.length;
+      renderAll();
+    }
+  };
+
+  (async () => {
+    if (window.dataSdk) {
+      const result = await window.dataSdk.init(dataHandler);
+      if (!result.isOk) console.error('Data SDK init failed');
+    } else {
+      // Demo mode without SDK
+      renderAll();
+    }
+  })();
+
+  // ─── DATA HELPERS ───
+  function getCourses() {
+    return allData.filter(d => d.type === 'course');
+  }
+  function getTasksForCourse(courseName) {
+    return allData.filter(d => d.type === 'task' && d.course_name === courseName);
+  }
+  function calculateStreak() {
+    const tasks = allData.filter(d => d.type === 'task');
+    const today = new Date().toISOString().split('T')[0];
+    const overdue = tasks.filter(t => !t.completed && t.due_date && t.due_date < today);
+    if (overdue.length > 0) return 0;
+    return tasks.filter(t => t.completed).length;
+  }
+  function getTaskStatus(task) {
+    if (task.completed) return 'completed';
+    const today = new Date().toISOString().split('T')[0];
+    if (!task.due_date) return 'normal';
+    if (task.due_date === today) return 'due-today';
+    if (task.due_date < today) return 'overdue';
+    return 'normal';
+  }
+
+  // ─── RENDER ───
+  function renderAll() {
+    const courses = getCourses();
+    const tasks = allData.filter(d => d.type === 'task');
+    const done = tasks.filter(t => t.completed);
+
+    document.getElementById('streak-count').textContent = calculateStreak();
+    document.getElementById('stat-courses').textContent = courses.length;
+    document.getElementById('stat-tasks').textContent = tasks.length;
+    document.getElementById('stat-done').textContent = done.length;
+    document.getElementById('limit-warning').classList.toggle('hidden', currentRecordCount < 999);
+
+    const container = document.getElementById('courses-container');
+    const emptyState = document.getElementById('empty-state');
+
+    if (courses.length === 0) {
+      container.innerHTML = '';
+      emptyState.style.display = '';
+      return;
+    }
+    emptyState.style.display = 'none';
+
+    const existingIds = new Set();
+    courses.forEach(course => {
+      existingIds.add(course.__backendId);
+      let el = container.querySelector(`[data-course-id="${course.__backendId}"]`);
+      if (!el) {
+        el = document.createElement('div');
+        el.className = 'course-card';
+        el.dataset.courseId = course.__backendId;
+        container.appendChild(el);
+      }
+      const courseTasks = getTasksForCourse(course.course_name);
+      const completedCount = courseTasks.filter(t => t.completed).length;
+      const pct = courseTasks.length > 0 ? Math.round((completedCount / courseTasks.length) * 100) : 0;
+
+      el.innerHTML = `
+        <div class="course-header">
+          <div style="display:flex;align-items:flex-start;gap:14px;flex:1;min-width:0;">
+            <div class="course-icon-wrap">🩻</div>
+            <div style="flex:1;min-width:0;">
+              <div class="course-title">${esc(course.course_name)}</div>
+              <div class="course-meta">
+                <span class="meta-pill">Ciclo ${esc(course.cycle)}</span>
+                <span class="meta-pill rose">${course.weeks} sem.</span>
+                <span class="meta-pill gold">${completedCount}/${courseTasks.length} tareas</span>
+              </div>
+              <div class="progress-wrap">
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" style="width:${pct}%"></div>
+                </div>
+                <span class="progress-text">${pct}%</span>
+              </div>
+            </div>
+          </div>
+          <button class="btn-delete-course" onclick="deleteCourse('${course.__backendId}','${escAttr(course.course_name)}')" title="Eliminar curso">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+          </button>
+        </div>
+        <div class="tasks-area">
+          ${courseTasks.length === 0 ? '<div style="text-align:center;padding:20px;color:var(--text-light);font-size:13px;">Sin tareas aún — agrega la primera ↓</div>' : ''}
+          ${courseTasks.map(t => renderTaskHTML(t)).join('')}
+        </div>
+        <div class="course-footer">
+          <button class="btn-new-task" onclick="openTaskModal('${course.__backendId}','${escAttr(course.course_name)}')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            Nueva Tarea
+          </button>
+        </div>
+      `;
+    });
+
+    [...container.children].forEach(el => {
+      if (!existingIds.has(el.dataset.courseId)) el.remove();
+    });
+  }
+
+  function renderTaskHTML(task) {
+    const status = getTaskStatus(task);
+    const extraClass = status === 'due-today' ? 'due-today' : status === 'overdue' ? 'overdue' : '';
+    const completedClass = task.completed ? 'completed' : '';
+    const dateLabel = status === 'due-today' ? '📌 Hoy' : status === 'overdue' ? '❌ Vencida' : task.due_date || '';
+    const dateClass = status === 'overdue' ? 'overdue' : status === 'due-today' ? 'due-today' : 'normal';
+
+    const hasAttachment = task.attachment_url && task.attachment_url.trim();
+    const attachIcon = task.attachment_type === 'image' ? '🖼️' : task.attachment_type === 'pdf' ? '📄' : '🔗';
+
+    return `
+      <div class="task-item ${extraClass} ${completedClass}">
+        <button class="task-check ${task.completed ? 'done' : ''}" onclick="toggleTask('${task.__backendId}')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+        <div class="task-content">
+          <div class="task-name">${esc(task.task_name)}</div>
+          ${hasAttachment ? `<a href="${esc(task.attachment_url)}" target="_blank" rel="noopener noreferrer" class="task-attachment">${attachIcon} Ver adjunto</a>` : ''}
+        </div>
+        ${dateLabel ? `<span class="task-date ${dateClass}">${dateLabel}</span>` : ''}
+        <button class="btn-delete-task" onclick="deleteTask('${task.__backendId}')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    `;
+  }
+
+  // ─── UTILS ───
+  function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function escAttr(s) { return String(s).replace(/'/g,"\\'"); }
+  function showLoading() { document.getElementById('loading-state').classList.remove('hidden'); }
+  function hideLoading() { document.getElementById('loading-state').classList.add('hidden'); }
+
+  // ─── FILE HANDLING ───
+  function handleFileSelect(type, input) {
+    const file = input.files[0];
+    if (!file) return;
+    const maxMB = type === 'pdf' ? 20 : 5;
+    if (file.size > maxMB * 1024 * 1024) {
+      alert(`El archivo es demasiado grande. Máx ${maxMB}MB.`);
+      input.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      fileStore[type] = { name: file.name, data: e.target.result, mimeType: file.type };
+      document.getElementById(`${type}-name`).textContent = file.name;
+      document.getElementById(`${type}-preview`).classList.remove('hidden');
+      document.getElementById(`${type}-upload-area`).style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function clearFile(type) {
+    fileStore[type] = null;
+    document.getElementById(`file-${type}`).value = '';
+    document.getElementById(`${type}-preview`).classList.add('hidden');
+    document.getElementById(`${type}-upload-area`).style.display = '';
+  }
+
+  // ─── MODAL COURSE ───
+  document.getElementById('add-course-btn').addEventListener('click', openCourseModal);
+  document.getElementById('course-input').addEventListener('keydown', e => { if (e.key === 'Enter') openCourseModal(); });
+
+  function openCourseModal() {
+    const input = document.getElementById('course-input');
+    if (input.value.trim()) {
+      document.getElementById('form-course-name').value = input.value.trim();
+    }
+    document.getElementById('course-modal-overlay').classList.remove('hidden');
+    document.getElementById('form-course-name').focus();
+  }
+
+  function closeCourseModal() {
+    document.getElementById('course-modal-overlay').classList.add('hidden');
+    document.getElementById('course-form').reset();
+    document.getElementById('course-input').value = '';
+  }
+
+  document.getElementById('course-modal-cancel').addEventListener('click', closeCourseModal);
+  document.getElementById('course-modal-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeCourseModal();
+  });
+
+  document.getElementById('course-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const name = document.getElementById('form-course-name').value.trim();
+    const cycle = document.getElementById('form-cycle').value;
+    const weeks = parseInt(document.getElementById('form-weeks').value);
+    if (!name || !cycle || !weeks) return;
+    if (currentRecordCount >= 999) { document.getElementById('limit-warning').classList.remove('hidden'); return; }
+
+    if (!window.dataSdk) {
+      // Demo mode
+      allData.push({ __backendId: 'demo_' + Date.now(), type: 'course', course_name: name, cycle, weeks, order: Date.now() });
+      closeCourseModal(); renderAll(); return;
+    }
+    showLoading();
+    const result = await window.dataSdk.create({ type: 'course', course_name: name, cycle, weeks, task_name: '', due_date: '', completed: false, completed_at: '', attachment_url: '', attachment_type: '', order: Date.now() });
+    hideLoading();
+    if (result.isOk) closeCourseModal();
+  });
+
+  // ─── MODAL TASK ───
+  function openTaskModal(courseId, courseName) {
+    currentTaskCourseId = courseId;
+    currentTaskCourseName = courseName;
+    document.getElementById('task-modal-subtitle').textContent = `Tarea para: ${courseName}`;
+    document.getElementById('task-modal-overlay').classList.remove('hidden');
+    document.getElementById('form-task-name').focus();
+  }
+
+  function closeTaskModal() {
+    document.getElementById('task-modal-overlay').classList.add('hidden');
+    document.getElementById('task-form').reset();
+    clearFile('image');
+    clearFile('pdf');
+    currentTaskCourseId = '';
+    currentTaskCourseName = '';
+  }
+
+  document.getElementById('task-modal-cancel').addEventListener('click', closeTaskModal);
+  document.getElementById('task-modal-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeTaskModal();
+  });
+
+  document.getElementById('task-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const taskName = document.getElementById('form-task-name').value.trim();
+    const dueDate = document.getElementById('form-task-date').value || '';
+    const linkUrl = document.getElementById('form-attachment-link').value.trim();
+    if (!taskName) return;
+    if (currentRecordCount >= 999) { document.getElementById('limit-warning').classList.remove('hidden'); return; }
+
+    let attachmentUrl = '';
+    let attachmentType = '';
+
+    // Priority: image > pdf > link
+    if (fileStore.image) {
+      attachmentUrl = fileStore.image.data; // base64 data URL
+      attachmentType = 'image';
+    } else if (fileStore.pdf) {
+      attachmentUrl = fileStore.pdf.data;
+      attachmentType = 'pdf';
+    } else if (linkUrl) {
+      attachmentUrl = linkUrl;
+      attachmentType = 'link';
+    }
+
+    if (!window.dataSdk) {
+      allData.push({ __backendId: 'demo_' + Date.now(), type: 'task', course_name: currentTaskCourseName, task_name: taskName, due_date: dueDate, completed: false, completed_at: '', attachment_url: attachmentUrl, attachment_type: attachmentType, order: Date.now() });
+      closeTaskModal(); renderAll(); return;
+    }
+
+    showLoading();
+    const result = await window.dataSdk.create({ type: 'task', course_name: currentTaskCourseName, task_name: taskName, due_date: dueDate, completed: false, completed_at: '', attachment_url: attachmentUrl, attachment_type: attachmentType, order: Date.now() });
+    hideLoading();
+    if (result.isOk) closeTaskModal();
+  });
+
+  // ─── TASK ACTIONS ───
+  async function toggleTask(backendId) {
+    const task = allData.find(d => d.__backendId === backendId);
+    if (!task) return;
+    if (!window.dataSdk) {
+      task.completed = !task.completed;
+      task.completed_at = task.completed ? new Date().toISOString() : '';
+      renderAll(); return;
+    }
+    showLoading();
+    await window.dataSdk.update({ ...task, completed: !task.completed, completed_at: !task.completed ? new Date().toISOString() : '' });
+    hideLoading();
+  }
+
+  async function deleteTask(backendId) {
+    const task = allData.find(d => d.__backendId === backendId);
+    if (!task) return;
+    if (!window.dataSdk) {
+      allData = allData.filter(d => d.__backendId !== backendId);
+      renderAll(); return;
+    }
+    showLoading();
+    await window.dataSdk.delete(task);
+    hideLoading();
+  }
+
+  async function deleteCourse(backendId, courseName) {
+    if (!confirm(`¿Eliminar el curso "${courseName}" y todas sus tareas?`)) return;
+    const course = allData.find(d => d.__backendId === backendId);
+    if (!course) return;
+    if (!window.dataSdk) {
+      allData = allData.filter(d => !(d.__backendId === backendId || (d.type === 'task' && d.course_name === courseName)));
+      renderAll(); return;
+    }
+    showLoading();
+    const tasks = allData.filter(d => d.type === 'task' && d.course_name === courseName);
+    for (const t of tasks) await window.dataSdk.delete(t);
+    await window.dataSdk.delete(course);
+    hideLoading();
+  }
+
+  // Initial render
+  renderAll();
+</script>
+</body>
+</html>
